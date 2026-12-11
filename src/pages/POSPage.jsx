@@ -112,10 +112,9 @@ export default function POSPage() {
       .map((opt) => opt.label)
       .filter((label) => label !== "通常");
 
-    const kitchenDisplayString = [
-      selectedProduct.shortName,
-      ...optionLabels,
-    ].join("　");
+    const kitchenDisplayString = optionLabels.length
+      ? "　" + optionLabels.join("　")
+      : "";
     // 編集ならば
     if (editingItemId !== null) {
       // 量がゼロならば
